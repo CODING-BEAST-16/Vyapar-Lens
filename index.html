@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramNiti AI — Hyper-Local Business Advisory &amp; Financial Structuring</title>
+
+  <!-- Google Fonts: Inter + Devanagari & Gujarati Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Lucide Icons & Chart.js -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <i data-lucide="chart-column-increasing"></i>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 data-i18n="brandName">Vyapar Lens</h1>
+            <span class="pilot-badge" data-i18n="pilotBadge">• Vadodara Pilot</span>
+          </div>
+          <p data-i18n="subtitle">Hyper-Local Business Advisory &amp; Financial Structuring</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn active">EN</button>
+          <button type="button" onclick="setLanguage('gu')" data-lang-btn="gu" class="lang-btn">ગુજ</button>
+          <button type="button" onclick="setLanguage('hi')" data-lang-btn="hi" class="lang-btn">हिं</button>
+        </div>
+
+        <button type="button" onclick="togglePolicyModal(true)" class="btn btn-outline hide-mobile">
+          <i data-lucide="scale"></i>
+          <span data-i18n="policyRef">Policy Reference</span>
+        </button>
+
+        <button type="button" onclick="window.print()" class="btn btn-primary">
+          <i data-lucide="printer"></i>
+          <span class="hide-mobile" data-i18n="exportDossier">Export Dossier</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRINT-ONLY HEADER -->
+  <div class="print-only print-header">
+    <div class="print-header-inner">
+      <div>
+        <h1 data-i18n="printTitle">GramNiti AI — Beneficiary Advisory &amp; Loan Dossier</h1>
+        <p data-i18n="printSub">Vadodara Pilot (Manjalpur • Tarsali • Makarpura) | Deterministic Rule Engine Output</p>
+      </div>
+      <div class="print-timestamp" id="printTimestamp"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP LAYOUT -->
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: GUIDED INTAKE PANEL -->
+    <aside class="sidebar no-print">
+      <div class="card intake-card">
+        <div class="intake-header">
+          <h2>
+            <i data-lucide="sliders-horizontal"></i>
+            <span data-i18n="intakeTitle">Guided Intake</span>
+          </h2>
+          <span class="live-pill" data-i18n="liveSync">Live Sync</span>
+        </div>
+
+        <!-- 3-Pocket Switcher -->
+        <div class="intake-section">
+          <div class="field-label-row">
+            <label class="field-label" data-i18n="selectPocket">1. Select Vadodara Pocket</label>
+            <span class="proxy-tag" data-i18n="wardProxy">Ward Proxy</span>
+          </div>
+          <div class="pocket-list" id="pocketSelector">
+            <button type="button" onclick="selectPocket('manjalpur')" data-pocket="manjalpur" class="pocket-btn">
+              <div>
+                <div class="pocket-name" data-i18n="p_manjalpur_name">Manjalpur</div>
+                <div class="pocket-meta" data-i18n="p_manjalpur_meta">PIN 390011 • Residential</div>
+              </div>
+              <span class="pocket-chip" data-i18n="p_manjalpur_chip">High Retail</span>
+            </button>
+            <button type="button" onclick="selectPocket('tarsali')" data-pocket="tarsali" class="pocket-btn">
+              <div>
+                <div class="pocket-name" data-i18n="p_tarsali_name">Tarsali</div>
+                <div class="pocket-meta" data-i18n="p_tarsali_meta">PIN 390009 • Semi-Urban</div>
+              </div>
+              <span class="pocket-chip" data-i18n="p_tarsali_chip">NH-48 Mix</span>
+            </button>
+            <button type="button" onclick="selectPocket('makarpura')" data-pocket="makarpura" class="pocket-btn">
+              <div>
+                <div class="pocket-name" data-i18n="p_makarpura_name">Makarpura (GIDC)</div>
+                <div class="pocket-meta" data-i18n="p_makarpura_meta">Industrial Estate • B2B</div>
+              </div>
+              <span class="pocket-chip" data-i18n="p_makarpura_chip">GIDC Hub</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Margin Capital Input -->
+        <div class="intake-section divider-top">
+          <div class="field-label-row">
+            <label for="marginInput" class="field-label" data-i18n="marginLabel">2. Available Margin (10%)</label>
+            <span class="field-hint">₹5k – ₹6L</span>
+          </div>
+          <div class="currency-input-wrap">
+            <span class="currency-prefix">₹</span>
+            <input type="number" id="marginInput" min="5000" max="600000" step="1000" value="100000" class="currency-input" />
+          </div>
+          <input type="range" id="marginSlider" min="5000" max="600000" step="1000" value="100000" class="range-slider" />
+          <div class="preset-row">
+            <button type="button" onclick="setMargin(12000)" class="preset-btn" data-i18n="presetMicro">₹12k (Micro)</button>
+            <button type="button" onclick="setMargin(14000)" class="preset-btn preset-amber" data-i18n="presetEdge">₹14k (Edge)</button>
+            <button type="button" onclick="setMargin(100000)" class="preset-btn" data-i18n="presetEx">₹1L (PDF Ex.)</button>
+            <button type="button" onclick="setMargin(520000)" class="preset-btn preset-rose" data-i18n="presetCap">₹5.2L (Cap Hit)</button>
+          </div>
+        </div>
+
+        <!-- Business Category -->
+        <div class="intake-section divider-top">
+          <label for="categorySelect" class="field-label block-label" data-i18n="categoryLabel">3. Proposed Business Category</label>
+          <select id="categorySelect" class="select-input"></select>
+        </div>
+
+        <!-- Micro-Survey Primary Local Inputs -->
+        <div class="intake-section divider-top checklist-group">
+          <div class="field-label" data-i18n="surveyTitle">4. Local Field Signals (Optional)</div>
+          <label class="check-row">
+            <input type="checkbox" id="chkHaat" />
+            <span data-i18n="chkHaatText">Site within 500m of main road / bus stop / weekly haat</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chkB2B" />
+            <span data-i18n="chkB2BText">Confirmed local B2B / repeat institutional buyer</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chkExp" />
+            <span data-i18n="chkExpText">Prior experience or ITI/skill training in category</span>
+          </label>
+        </div>
+
+        <!-- Live Summary Pill -->
+        <div class="summary-box">
+          <div class="summary-top">
+            <span data-i18n="liveSummary">Live Feasibility Summary</span>
+            <span id="sidebarConfidence" class="summary-score">82/100</span>
+          </div>
+          <div class="progress-track">
+            <div id="sidebarScoreBar" class="progress-fill progress-gradient" style="width: 82%;"></div>
+          </div>
+          <div class="summary-line">
+            <span data-i18n="lblSchemeColon">Scheme:</span>
+            <strong id="sidebarSchemeBadge">Term Loan (8.0%)</strong>
+          </div>
+          <div class="summary-line">
+            <span data-i18n="lblProjectCostColon">Project Cost:</span>
+            <strong id="sidebarProjectCost">₹10,00,000</strong>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="togglePolicyModal(true)" class="btn btn-outline full-width show-mobile">
+        <i data-lucide="scale"></i>
+        <span data-i18n="policyRef">Policy Reference</span>
+      </button>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <main class="workspace print-full">
+      <!-- TOP KPI STRIP -->
+      <section class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span data-i18n="kpiProjectCost">Feasible Project Cost</span>
+            <span class="kpi-icon icon-indigo"><i data-lucide="wallet"></i></span>
+          </div>
+          <div class="kpi-value" id="kpiProjectCost">₹10,00,000</div>
+          <div class="kpi-sub" id="kpiProjectSub">Margin (10%): ₹1,00,000</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span data-i18n="kpiMaxLoan">Max Loan Eligibility</span>
+            <span class="kpi-icon icon-teal"><i data-lucide="landmark"></i></span>
+          </div>
+          <div class="kpi-value text-teal" id="kpiMaxLoan">₹9,00,000</div>
+          <div class="kpi-sub" id="kpiLoanSub">90% of Cost • Under ₹45L Cap</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span data-i18n="kpiScheme">Active Scheme Tier</span>
+            <span class="kpi-icon icon-amber"><i data-lucide="shield-check"></i></span>
+          </div>
+          <div class="kpi-value kpi-value-sm" id="kpiSchemeName">Term Loan Scheme</div>
+          <div class="kpi-sub" id="kpiSchemeSub">8.0% p.a. • 7 Yrs • 6m Morat.</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span data-i18n="kpiEmi">Quarterly Repayment</span>
+            <span class="kpi-icon icon-rose"><i data-lucide="calendar-clock"></i></span>
+          </div>
+          <div class="kpi-value" id="kpiQuarterlyEmi">₹44,820</div>
+          <div class="kpi-sub" id="kpiEmiSub">Post-moratorium (26 Qtrs)</div>
+        </div>
+      </section>
+
+      <!-- CAP / BOUNDARY ALERT BANNER -->
+      <div id="capAlertBanner" class="alert-banner hidden">
+        <i data-lucide="alert-triangle"></i>
+        <div id="capAlertText"></div>
+      </div>
+
+      <!-- TAB NAVIGATION -->
+      <nav class="card tab-bar no-print" aria-label="Workspace Tabs">
+        <button type="button" onclick="switchTab('feasibility')" data-tab="feasibility" class="tab-btn active">
+          <i data-lucide="map-pin"></i>
+          <span data-i18n="tab1">Feasibility</span>
+        </button>
+        <button type="button" onclick="switchTab('financial')" data-tab="financial" class="tab-btn">
+          <i data-lucide="calculator"></i>
+          <span data-i18n="tab2">Scheme &amp; EMI</span>
+        </button>
+        <button type="button" onclick="switchTab('compare')" data-tab="compare" class="tab-btn">
+          <i data-lucide="columns-2"></i>
+          <span data-i18n="tab3">Pocket Comparison</span>
+        </button>
+        <button type="button" onclick="switchTab('dossier')" data-tab="dossier" class="tab-btn">
+          <i data-lucide="clipboard-check"></i>
+          <span data-i18n="tab4">Officer Dossier</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: MODULE 1 — FEASIBILITY -->
+      <section id="panel-feasibility" class="tab-panel stack-lg">
+        <div class="card pocket-header">
+          <div>
+            <div class="pocket-title-row">
+              <h2 id="pocketTitle">Manjalpur (PIN 390011)</h2>
+              <span class="tag-pill" id="pocketTag">Urban Residential &amp; Retail Belt</span>
+            </div>
+            <p class="pocket-persona" id="pocketPersona"></p>
+          </div>
+          <div class="stats-box">
+            <div>
+              <span data-i18n="statPopLbl">Est. Pop.</span>
+              <strong id="statPop">86,449</strong>
+            </div>
+            <div class="stats-divider">
+              <span data-i18n="statHHLbl">Households</span>
+              <strong id="statHH">19,512</strong>
+            </div>
+            <div>
+              <span data-i18n="statLitLbl">Literacy</span>
+              <strong class="text-teal" id="statLit">81.6%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card panel-card">
+            <div class="panel-heading">
+              <span class="step-badge">1</span>
+              <h3 data-i18n="m1_reach">Market Reach (5–10 km Radius)</h3>
+            </div>
+            <p class="panel-copy" id="m1ReachText"></p>
+            <div class="chip-row" id="m1Channels"></div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="panel-heading">
+              <span class="step-badge step-teal">2</span>
+              <h3 data-i18n="m1_opp">Opportunity Analysis</h3>
+            </div>
+            <p class="panel-copy" id="m1OppText"></p>
+            <div class="highlight-box" id="m1NicheHighlight"></div>
+          </div>
+
+          <div class="card panel-card span-2">
+            <div class="panel-heading-between">
+              <div class="panel-heading">
+                <span class="step-badge">3</span>
+                <h3 data-i18n="m1_swot">General Business Analysis (SWOT)</h3>
+              </div>
+              <span class="muted-note" data-i18n="swotNote">Tailored to budget &amp; pocket</span>
+            </div>
+            <div class="swot-grid">
+              <div class="swot-box swot-s">
+                <h4 data-i18n="swotSTitle">Strengths</h4>
+                <ul id="swotS"></ul>
+              </div>
+              <div class="swot-box swot-w">
+                <h4 data-i18n="swotWTitle">Weaknesses</h4>
+                <ul id="swotW"></ul>
+              </div>
+              <div class="swot-box swot-o">
+                <h4 data-i18n="swotOTitle">Opportunities</h4>
+                <ul id="swotO"></ul>
+              </div>
+              <div class="swot-box swot-t">
+                <h4 data-i18n="swotTTitle">Threats</h4>
+                <ul id="swotT"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="panel-heading">
+              <span class="step-badge step-rose">4</span>
+              <h3 data-i18n="m1_threats">Threats &amp; Bottleneck Radar</h3>
+            </div>
+            <div class="stack-sm" id="threatsList"></div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="panel-heading-between">
+              <div class="panel-heading">
+                <span class="step-badge step-amber">5</span>
+                <h3 data-i18n="m1_comp">Competitor Density Mapping</h3>
+              </div>
+              <span id="compDensityBadge" class="badge badge-amber">High</span>
+            </div>
+            <div class="comp-meta">
+              <span><span data-i18n="mappedUnitsLbl">Mapped units found (5 km):</span> <strong id="compCount">38</strong></span>
+              <span class="muted-note" data-i18n="compConfNote">Medium Confidence — informal units unmapped</span>
+            </div>
+            <div class="chart-wrap-sm">
+              <canvas id="competitorChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card panel-card span-2">
+            <div class="panel-heading-between">
+              <div class="panel-heading">
+                <span class="step-badge step-teal">6</span>
+                <h3 data-i18n="m1_price">Product Market Value &amp; Pricing Strategy</h3>
+              </div>
+              <span class="muted-note" data-i18n="apmcRef">Ref: Agmarknet APMCs (Sayajipura, Padra, Vagodiya)</span>
+            </div>
+            <div class="pricing-grid" id="pricingGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MODULE 2 — FINANCIAL CALCULATOR -->
+      <section id="panel-financial" class="tab-panel hidden stack-lg">
+        <div class="two-col-grid">
+          <div id="logicCardA" class="card logic-card">
+            <div class="panel-heading-between">
+              <strong data-i18n="logicATitle">Logic A: Micro Finance Scheme</strong>
+              <span id="badgeLogicA" class="logic-badge">Inactive</span>
+            </div>
+            <ul id="logicAList"></ul>
+          </div>
+
+          <div id="logicCardB" class="card logic-card">
+            <div class="panel-heading-between">
+              <strong data-i18n="logicBTitle">Logic B: Term Loan Scheme</strong>
+              <span id="badgeLogicB" class="logic-badge">Inactive</span>
+            </div>
+            <ul id="logicBList"></ul>
+          </div>
+        </div>
+
+        <div class="finance-grid">
+          <div class="card panel-card finance-chart-card">
+            <div class="panel-heading-between">
+              <div>
+                <h3 data-i18n="repChartTitle">Quarterly Principal vs. Interest Schedule</h3>
+                <p class="muted-note" data-i18n="repChartSub">Moratorium quarters show accrued interest with ₹0 principal repayment</p>
+              </div>
+              <div class="align-right">
+                <div class="muted-note" data-i18n="totalInterestLbl">Total Interest Payable</div>
+                <div class="interest-total" id="totalInterestVal">₹0</div>
+              </div>
+            </div>
+            <div class="chart-wrap-md">
+              <canvas id="repaymentChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <h3 data-i18n="wcTitle">Working Capital &amp; OpEx Guide</h3>
+            <p class="muted-note"><span data-i18n="wcSub">Estimated monthly operating allocation for</span> <strong id="wcCatName"></strong>:</p>
+            <div class="stack-sm" id="workingCapitalBreakdown"></div>
+            <div class="payable-row">
+              <span data-i18n="totalPayableLbl">Est. Total Payable (Loan + Int.)</span>
+              <strong class="text-indigo" id="totalPayableVal">₹0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-header">
+            <h3 data-i18n="amortTitle">Quarterly Amortization &amp; Moratorium Schedule</h3>
+            <span class="muted-note" id="amortSummaryLabel">12 Quarters</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thQtr">Qtr</th>
+                  <th data-i18n="thPhase">Phase</th>
+                  <th class="num" data-i18n="thOpening">Opening Bal.</th>
+                  <th class="num" data-i18n="thInterest">Interest</th>
+                  <th class="num" data-i18n="thPrincipal">Principal</th>
+                  <th class="num" data-i18n="thTotal">Total Payment</th>
+                  <th class="num" data-i18n="thClosing">Closing Bal.</th>
+                </tr>
+              </thead>
+              <tbody id="amortTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: POCKET COMPARISON -->
+      <section id="panel-compare" class="tab-panel hidden">
+        <div class="card panel-card">
+          <div class="compare-header">
+            <h3 data-i18n="compareTitle">Side-by-Side Vadodara Pocket Comparison</h3>
+            <p class="muted-note"><span data-i18n="compareSub">Comparing all 3 pockets for the exact same available margin</span> (<strong id="compareMarginText">₹1,00,000</strong>)</p>
+          </div>
+          <div class="compare-grid" id="comparisonGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: OFFICER DOSSIER -->
+      <section id="panel-dossier" class="tab-panel hidden stack-lg">
+        <div class="two-col-grid">
+          <div class="card panel-card">
+            <h3 class="icon-heading">
+              <i data-lucide="file-check-2"></i>
+              <span data-i18n="docChecklistTitle">SCA Pre-Submission Document Checklist</span>
+            </h3>
+            <div class="stack-sm">
+              <label class="doc-row"><input type="checkbox" checked /> <span data-i18n="doc1">Aadhaar Card &amp; PAN / Voter ID (Applicant)</span></label>
+              <label class="doc-row"><input type="checkbox" checked /> <span data-i18n="doc2">Bank Statement showing 10% Margin Capital</span></label>
+              <label class="doc-row"><input type="checkbox" checked /> <span data-i18n="doc3">Local Ward / Address Proof (Vadodara)</span></label>
+              <label class="doc-row"><input type="checkbox" checked /> <span data-i18n="doc4">Vendor Quotation / Mini Project Report</span></label>
+              <label class="doc-row"><input type="checkbox" checked /> <span data-i18n="doc5">Category / Income Certificate (if applicable)</span></label>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <h3 class="icon-heading">
+              <i data-lucide="terminal"></i>
+              <span data-i18n="auditLogTitle">Deterministic Rule Audit Log</span>
+            </h3>
+            <div class="audit-log" id="auditLog"></div>
+          </div>
+        </div>
+
+        <div class="card panel-card sources-card">
+          <h4 data-i18n="sourcesTitle">Data Sources &amp; Transparency Notes</h4>
+          <ul>
+            <li data-i18n="src1"><strong>Baseline Demographics:</strong> Census 2011 / LGD mappings &amp; pincode proxies (Manjalpur PIN 390011: 86,449 pop., 19,512 HH, 81.6% literacy).</li>
+            <li data-i18n="src2"><strong>Industrial &amp; MSME Demand (Makarpura):</strong> GIDC estate portals (gidc.gujarat.gov.in / egov.gidcgujarat.org) for B2B worker/supply context.</li>
+            <li data-i18n="src3"><strong>Raw-Material Price Proxies:</strong> Agmarknet (agmarknet.gov.in) Vadodara-district APMCs — Vadodara (Sayajipura), Padra, and Vagodiya.</li>
+            <li data-i18n="src4"><strong>Policy &amp; Scheme Context:</strong> Hackathon PDF preset math strictly isolated in code; real-world Gujarat portals linked in Policy Reference.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- POLICY REFERENCE MODAL -->
+  <div id="policyModal" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="icon-heading">
+          <i data-lucide="scale"></i>
+          <h3 data-i18n="modalTitle">Policy Reference: Preset vs. Live Gujarat Portals</h3>
+        </div>
+        <button type="button" onclick="togglePolicyModal(false)" class="modal-close" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-note" data-i18n="modalNote">
+          <strong>Why separate them?</strong> Our deterministic calculator strictly enforces the <strong>Hackathon Problem Statement PDF</strong> rules so eligibility &amp; EMI math are never hallucinated. Real-world state schemes below are provided for field-officer context.
+        </div>
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th data-i18n="mThParam">Parameter</th>
+              <th data-i18n="mThEngine">Problem Statement (Active Engine)</th>
+              <th data-i18n="mThReal">Real-World Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="mRow1Col1">Micro Finance Tier</strong></td>
+              <td data-i18n="mRow1Col2">≤ ₹1.40L Cost | Max ₹1.25L Loan | 6.5% | 3 Yrs | 3m Morat.</td>
+              <td data-i18n="mRow1Col3">Verify exact limits on <strong>MyScheme.gov.in</strong></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="mRow2Col1">Term Loan Tier</strong></td>
+              <td data-i18n="mRow2Col2">₹1.40L–₹50L Cost | Max ₹45L Loan | 8.0% | 7 Yrs | 6m Morat.</td>
+              <td data-i18n="mRow2Col3">Cross-check SCA ceilings on <strong>GSCDC</strong></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="mRow3Col1">Margin Requirement</strong></td>
+              <td data-i18n="mRow3Col2">10% beneficiary margin fraction</td>
+              <td data-i18n="mRow3Col3">Varies by category/subsidy on <strong>e-Samaj Kalyan</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
